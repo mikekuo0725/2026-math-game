@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數學大挑戰</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🧮 數學大挑戰</h1>
+      <div class="stats">
+        <span>分數 <strong id="score">0</strong></span>
+        <span>連續答對 <strong id="streak">0</strong></span>
+        <span>剩餘題數 <strong id="remaining">10</strong></span>
+      </div>
+    </header>
+
+    <section id="setup-screen" class="screen">
+      <h2>選擇挑戰內容</h2>
+
+      <div class="option-group">
+        <label>年級難度</label>
+        <div class="chip-group" id="difficulty-group">
+          <button class="chip active" data-difficulty="easy">國小低年級（10 以內）</button>
+          <button class="chip" data-difficulty="medium">國小中高年級（100 以內）</button>
+          <button class="chip" data-difficulty="hard">國中（含分數／負數）</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label>運算類型（可複選）</label>
+        <div class="chip-group" id="operation-group">
+          <button class="chip active" data-op="add">加法 +</button>
+          <button class="chip active" data-op="sub">減法 −</button>
+          <button class="chip" data-op="mul">乘法 ×</button>
+          <button class="chip" data-op="div">除法 ÷</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label>題目數量</label>
+        <div class="chip-group" id="count-group">
+          <button class="chip" data-count="5">5 題</button>
+          <button class="chip active" data-count="10">10 題</button>
+          <button class="chip" data-count="20">20 題</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-btn">開始挑戰</button>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <div class="question-card">
+        <p class="question-index">第 <span id="question-num">1</span> / <span id="question-total">10</span> 題</p>
+        <p id="question-text" class="question-text">?</p>
+        <form id="answer-form">
+          <input type="number" id="answer-input" inputmode="numeric" step="any" autocomplete="off" placeholder="輸入答案" required>
+          <button type="submit" class="primary-btn">送出</button>
+        </form>
+        <p id="feedback" class="feedback"></p>
+      </div>
+      <button id="quit-btn" class="secondary-btn">結束挑戰</button>
+    </section>
+
+    <section id="result-screen" class="screen hidden">
+      <h2>挑戰結束！</h2>
+      <p id="result-summary" class="result-summary"></p>
+      <button id="restart-btn" class="primary-btn">再玩一次</button>
+    </section>
+  </div>
+
+  <script src="js/game.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZoPMZKR40U8aG0fNKivoIpnJPEKrMvmM",
+      authDomain: "mike-space-e92a5.firebaseapp.com",
+      projectId: "mike-space-e92a5",
+      storageBucket: "mike-space-e92a5.firebasestorage.app",
+      messagingSenderId: "104041201910",
+      appId: "1:104041201910:web:95df2ab393a939b0122cd7",
+      measurementId: "G-MR54F8627T",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+  </script>
+</body>
+</html>

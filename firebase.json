@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "mike-math-game",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

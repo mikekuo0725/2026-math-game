@@ -10,6 +10,7 @@ const quitBtn = document.getElementById("quit-btn");
 const restartBtn = document.getElementById("restart-btn");
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
+const submitBtn = answerForm.querySelector('button[type="submit"]');
 const feedbackEl = document.getElementById("feedback");
 const questionTextEl = document.getElementById("question-text");
 const questionNumEl = document.getElementById("question-num");
@@ -222,6 +223,11 @@ function endGame() {
     `最佳連續答對次數：${state.bestStreak || state.streak}`;
   showScreen(resultScreen);
 }
+
+// 手機上點「送出」按鈕預設會把焦點從輸入框搶走，導致虛擬鍵盤收合；
+// 阻擋按鈕搶焦點，讓輸入框全程保持focus，鍵盤才不會在換題時消失。
+submitBtn.addEventListener("mousedown", (e) => e.preventDefault());
+submitBtn.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
 
 answerForm.addEventListener("submit", (e) => {
   e.preventDefault();
